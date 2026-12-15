@@ -346,15 +346,19 @@ fn parse_hardware_output(
                     value: (*index).to_owned(),
                     source,
                 })?;
+        // A unified-memory device (GB10) has no dedicated capacity and
+        // reports it as not applicable ([[RFC-0005:C-EVIDENCE]]).
         let memory_total_mib =
-            memory
-                .trim()
-                .parse::<u64>()
-                .map_err(|source| HardwareProbeError::InvalidMemory {
-                    machine: machine.to_owned(),
-                    value: (*memory).to_owned(),
-                    source,
-                })?;
+            match memory.trim() {
+                "[N/A]" => None,
+                value => Some(value.parse::<u64>().map_err(|source| {
+                    HardwareProbeError::InvalidMemory {
+                        machine: machine.to_owned(),
+                        value: (*memory).to_owned(),
+                        source,
+                    }
+                })?),
+            };
         driver_version.get_or_insert_with(|| driver.trim().to_owned());
         observed_devices.push(DeviceHardwareEvidence {
             index,
@@ -819,7 +823,27 @@ mod tests {
         assert_eq!(indices, [0, 1]);
         assert_eq!(evidence.devices[0].uuid, "GPU-aaa");
         assert_eq!(evidence.devices[0].model, "Fixture GPU");
-        assert_eq!(evidence.devices[0].memory_total_mib, 97871);
+        assert_eq!(evidence.devices[0].memory_total_mib, Some(97871));
+        Ok(())
+    }
+
+    #[test]
+    fn unified_memory_capacity_is_absent_and_other_capacity_text_is_loud() -> Result<(), String> {
+        // A GB10 (unified memory) reports `memory.total` as `[N/A]`.
+        let unified = format!("{HARDWARE_MARKER}0, NVIDIA GB10, [N/A], GPU-aaa, 580.95.05\n");
+        let evidence =
+            parse_hardware_output("spark", &[0], &unified).map_err(|error| error.to_string())?;
+        assert_eq!(evidence.devices[0].model, "NVIDIA GB10");
+        assert_eq!(evidence.devices[0].memory_total_mib, None);
+        assert_eq!(evidence.devices[0].uuid, "GPU-aaa");
+        let garbled = format!("{HARDWARE_MARKER}0, Fixture GPU, 97871 MiB, GPU-aaa, 580.65.06\n");
+        let error = parse_hardware_output("node-a", &[0], &garbled);
+        assert!(
+            error
+                .as_ref()
+                .is_err_and(|error| error.to_string().contains("\"97871 MiB\"")),
+            "{error:?}"
+        );
         Ok(())
     }
 

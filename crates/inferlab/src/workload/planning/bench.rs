@@ -659,6 +659,9 @@ fn resolve_bench_agentic_source(
             stats_interval_seconds: resolved.policy.stats_interval_seconds,
             http_tcp_user_timeout_ms: resolved.policy.http_tcp_user_timeout_ms,
             realtime_metrics: resolved.policy.realtime_metrics,
+            record_progress_stall_timeout_seconds: resolved
+                .policy
+                .record_progress_stall_timeout_seconds,
             required_artifacts: resolved.policy.required_artifacts,
             unavailable_dimensions: resolved.policy.unavailable_dimensions,
             inferencex_repository: resolved.qualification.inferencex_repository,

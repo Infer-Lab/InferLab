@@ -67,6 +67,7 @@ pub(crate) struct ProfileEntry {
     pub stats_interval_seconds: u64,
     pub http_tcp_user_timeout_ms: u64,
     pub realtime_metrics: bool,
+    pub record_progress_stall_timeout_seconds: u64,
     pub required_artifacts: Vec<String>,
     pub unavailable_dimensions: Vec<String>,
 }
@@ -151,7 +152,8 @@ mod tests {
             limited.policy.service_profile_configuration_timeout_seconds,
             1800
         );
-        assert_eq!(limited.qualification.aiperf_version, "0.14.0+inferlab.1");
+        assert_eq!(limited.policy.record_progress_stall_timeout_seconds, 0);
+        assert_eq!(limited.qualification.aiperf_version, "0.15.0+inferlab.1");
         assert_eq!(
             limited.qualification.inferencex_repository,
             "SemiAnalysisAI/InferenceX"

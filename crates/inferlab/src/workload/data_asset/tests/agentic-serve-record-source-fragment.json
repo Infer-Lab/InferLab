@@ -57,6 +57,7 @@
     "stats_interval_seconds": 30,
     "http_tcp_user_timeout_ms": 900000,
     "realtime_metrics": true,
+    "record_progress_stall_timeout_seconds": 0,
     "required_artifacts": [
       "aggregate",
       "records",

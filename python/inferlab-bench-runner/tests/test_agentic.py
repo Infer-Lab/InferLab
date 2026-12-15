@@ -103,13 +103,14 @@ def agentic_request(tmp_path: Path, *, server_metrics: bool = False) -> BenchCli
                         "stats_interval_seconds": 30,
                         "http_tcp_user_timeout_ms": 900000,
                         "realtime_metrics": True,
+                        "record_progress_stall_timeout_seconds": 0,
                         "required_artifacts": ["aggregate", "records", "raw_records"],
                         "unavailable_dimensions": ["exported_per_lane_time_origin"],
                         "inferencex_repository": "SemiAnalysisAI/InferenceX",
                         "inferencex_revision": "8ba71d026e866e7792074a3fd3f896fe6d1ad099",
                         "inferencex_reference": "inferencex-e2e/benchmarks/benchmark_lib.sh",
                         "aiperf_revision": "89b21867872a5bbc4b0676bf5005c404da5e9f94",
-                        "aiperf_version": "0.14.0+inferlab.1",
+                        "aiperf_version": "0.15.0+inferlab.1",
                     },
                 },
                 "prompt": resolved_prompt_input({"kind": "server_chat"}),
@@ -282,6 +283,7 @@ def test_agentic_config_lowers_the_release_profile_without_an_inferlab_dag(
         "AIPERF_SERVICE_PROFILE_CONFIGURE_TIMEOUT": "1800",
         "AIPERF_HTTP_TCP_USER_TIMEOUT": "900000",
         "AIPERF_UI_REALTIME_METRICS_ENABLED": "true",
+        "AIPERF_RECORD_PROGRESS_STALL_TIMEOUT": "0",
     }
 
 

@@ -7,6 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.7] - 2026-12-15
+
+### Changed
+
+- The measurement toolchain moves to AIPerf `0.15.0+inferlab.1` ([[ADR-0080]]):
+  upstream AIPerf main (`844871b2b`) plus the one fix upstream has not merged,
+  the heartbeat-watchdog shutdown fix (`ai-dynamo/aiperf#1468`). It brings
+  upstream's v0.15.0 and post-v0.15.0 fixes to AgentX cache-pressure burst
+  capping, ten-token agentic warmup outputs, resuming parents whose join was
+  deferred by the warmup quota, retaining queued replay turns at warmup
+  handoff, staggered first-request placement across the idle cap, disabling the
+  progress-stall watchdog in the `agentx` preset, high-concurrency scaling,
+  server-metrics bucket-edge percentile bounds and single-phase teardown
+  memory, and controller/transport lifecycle. To match the updated `agentx`
+  preset under [[ADR-0061]], the AgentX profile now declares and passes
+  `record_progress_stall_timeout_seconds = 0`
+  (`AIPERF_RECORD_PROGRESS_STALL_TIMEOUT=0`), moving workload records to schema
+  version 29 ([[RFC-0005:C-EVIDENCE]]); this release cannot read schema-28
+  workload records as current typed records. On real hardware (NVIDIA H200),
+  serving and SPEED-Bench runs with server metrics preserved every AIPerf
+  output InferLab reads with unchanged shape; normalized throughput, latency,
+  and SPEED-Bench acceptance metrics matched `0.14.0+inferlab.1` on the same
+  GPU and configuration within run-to-run variation, while native Prometheus
+  histogram edge quantiles (`p1_estimate`/`p99_estimate` in
+  `server_metrics_export.json`) reflect upstream's bucket-edge percentile fix.
+  The SemiAnalysis AgentX 256k replay was requalified under the new build over
+  the full 3600-second profiling window at root-tree concurrency 8
+  (scenario-valid, 87 warmup requests and 1,426 profiling requests with no
+  warmup errors, ordinary failures, or context overflows, diagnostic raw
+  records preserved, and cleanup verified).
+
+### Fixed
+
+- Launch preflight no longer refuses a device whose driver reports no
+  dedicated memory capacity. On a unified-memory device such as GB10,
+  `nvidia-smi` reports `memory.total` as `[N/A]`; the server record now keeps
+  that device's model, UUID, and driver version with a null
+  `memory_total_mib` instead of failing with `invalid digit found in string`.
+  Any other unreadable capacity still fails preflight. Server records move to
+  schema version 19; this release cannot read, list, or stop a server started
+  by an earlier InferLab, so stop those servers with the release that started
+  them before upgrading.
+
 ## [0.23.6] - 2026-11-17
 
 ### Added

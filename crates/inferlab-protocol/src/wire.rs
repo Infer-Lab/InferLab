@@ -2412,6 +2412,7 @@ pub struct BenchAgenticCatalogInput {
     pub stats_interval_seconds: u64,
     pub http_tcp_user_timeout_ms: u64,
     pub realtime_metrics: bool,
+    pub record_progress_stall_timeout_seconds: u64,
     pub required_artifacts: Vec<String>,
     pub unavailable_dimensions: Vec<String>,
     pub inferencex_repository: String,

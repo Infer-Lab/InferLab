@@ -186,6 +186,7 @@ fn bench_agentic_catalog_input(catalog: &BenchAgenticCatalog) -> BenchAgenticCat
         stats_interval_seconds: catalog.stats_interval_seconds,
         http_tcp_user_timeout_ms: catalog.http_tcp_user_timeout_ms,
         realtime_metrics: catalog.realtime_metrics,
+        record_progress_stall_timeout_seconds: catalog.record_progress_stall_timeout_seconds,
         required_artifacts: catalog.required_artifacts.clone(),
         unavailable_dimensions: catalog.unavailable_dimensions.clone(),
         inferencex_repository: catalog.inferencex_repository.clone(),

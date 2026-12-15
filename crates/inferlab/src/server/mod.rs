@@ -1773,7 +1773,7 @@ mod tests {
                     .map(|&index| record::DeviceHardwareEvidence {
                         index,
                         model: "Fake GPU".to_owned(),
-                        memory_total_mib: 96_000,
+                        memory_total_mib: Some(96_000),
                         uuid: format!("GPU-fake-{index}"),
                     })
                     .collect(),

@@ -937,6 +937,7 @@ class BenchAgenticCatalogInput(BaseModel):
     metric_slice_seconds: Annotated[int, Field(ge=0)]
     minimum_duration_seconds: Annotated[int, Field(ge=0)]
     realtime_metrics: bool
+    record_progress_stall_timeout_seconds: Annotated[int, Field(ge=0)]
     replay_semantics: str
     repository: str
     required_artifacts: list[str]

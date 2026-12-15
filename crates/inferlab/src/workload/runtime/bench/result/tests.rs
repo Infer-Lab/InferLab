@@ -65,6 +65,7 @@ fn agentic_source() -> ResolvedBenchAgenticSource {
             stats_interval_seconds: 30,
             http_tcp_user_timeout_ms: 900000,
             realtime_metrics: true,
+            record_progress_stall_timeout_seconds: 0,
             required_artifacts: vec![
                 "aggregate".to_owned(),
                 "records".to_owned(),
@@ -75,7 +76,7 @@ fn agentic_source() -> ResolvedBenchAgenticSource {
             inferencex_revision: "inferencex".to_owned(),
             inferencex_reference: "inferencex-e2e/benchmarks/benchmark_lib.sh".to_owned(),
             aiperf_revision: "aiperf".to_owned(),
-            aiperf_version: "0.14.0+inferlab.1".to_owned(),
+            aiperf_version: "0.15.0+inferlab.1".to_owned(),
         }),
     }
 }

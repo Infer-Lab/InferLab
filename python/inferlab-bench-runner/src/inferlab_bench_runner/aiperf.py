@@ -675,6 +675,9 @@ def prepare_aiperf_execution(
             ),
             "AIPERF_HTTP_TCP_USER_TIMEOUT": str(catalog.http_tcp_user_timeout_ms),
             "AIPERF_UI_REALTIME_METRICS_ENABLED": "true" if catalog.realtime_metrics else "false",
+            "AIPERF_RECORD_PROGRESS_STALL_TIMEOUT": str(
+                catalog.record_progress_stall_timeout_seconds
+            ),
         }
     decoration = image_decoration(request)
     if decoration is not None and request.population is not None:

@@ -103,7 +103,8 @@ pub(crate) struct MachineHardwareEvidence {
 pub(crate) struct DeviceHardwareEvidence {
     pub index: u32,
     pub model: String,
-    pub memory_total_mib: u64,
+    /// Absent when the driver reports no dedicated capacity (unified memory).
+    pub memory_total_mib: Option<u64>,
     pub uuid: String,
 }
 
@@ -207,7 +208,7 @@ impl ServerRecord {
     /// Evidence shapes MUST NOT be encoded under an earlier server record
     /// version, so the version gate stops older records before serde does
     /// ([[RFC-0005:C-EVIDENCE]]).
-    pub(crate) const SCHEMA_VERSION: u32 = 18;
+    pub(crate) const SCHEMA_VERSION: u32 = 19;
 
     pub(crate) fn process(&self, id: &str) -> Result<&ServerProcessEvidence, InferlabError> {
         self.process_evidence

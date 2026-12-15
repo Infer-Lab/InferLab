@@ -15,7 +15,7 @@ from .aiperf_phase_barrier import (
     AiperfProfileBarrierStrategy,
 )
 
-SUPPORTED_AIPERF_VERSION = "0.14.0+inferlab.1"
+SUPPORTED_AIPERF_VERSION = "0.15.0+inferlab.1"
 
 
 class PluginRegistry(Protocol):

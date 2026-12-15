@@ -283,6 +283,11 @@
         "realtime_metrics": {
           "type": "boolean"
         },
+        "record_progress_stall_timeout_seconds": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
         "replay_semantics": {
           "type": "string"
         },
@@ -389,6 +394,7 @@
         "stats_interval_seconds",
         "http_tcp_user_timeout_ms",
         "realtime_metrics",
+        "record_progress_stall_timeout_seconds",
         "required_artifacts",
         "unavailable_dimensions",
         "inferencex_repository",

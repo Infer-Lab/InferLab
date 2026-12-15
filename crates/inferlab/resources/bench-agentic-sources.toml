@@ -5,7 +5,7 @@ inferencex_repository = "SemiAnalysisAI/InferenceX"
 inferencex_revision = "8ba71d026e866e7792074a3fd3f896fe6d1ad099"
 inferencex_reference = "inferencex-e2e/benchmarks/benchmark_lib.sh"
 aiperf_revision = "89b21867872a5bbc4b0676bf5005c404da5e9f94"
-aiperf_version = "0.14.0+inferlab.1"
+aiperf_version = "0.15.0+inferlab.1"
 
 [datasets.semianalysis_agentx_062126]
 repository = "semianalysisai/cc-traces-weka-062126"
@@ -57,6 +57,7 @@ metric_slice_seconds = 1
 stats_interval_seconds = 30
 http_tcp_user_timeout_ms = 900000
 realtime_metrics = true
+record_progress_stall_timeout_seconds = 0
 required_artifacts = ["aggregate", "records", "raw_records"]
 unavailable_dimensions = [
   "exported_per_lane_time_origin",

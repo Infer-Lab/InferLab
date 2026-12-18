@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.8] - 2026-12-17
+
+### Fixed
+
+- Updated `Cargo.lock` to move `pin-project-lite` (`0.2.17` to `0.2.19`) and
+  `serde`, `serde_core`, and `serde_derive` (`1.0.229` to `1.0.230`) off yanked
+  crates.io releases, leaving no yanked registry dependencies in locked builds
+  or published Cargo packages.
+
 ## [0.23.7] - 2026-12-15
 
 ### Changed
